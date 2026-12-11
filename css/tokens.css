@@ -1,0 +1,111 @@
+/* ==========================================================================
+   WAFRA (وَفْرة) — Modern Architectural Market Design Tokens
+   Supports: Light/Dark Mode, RTL/LTR logical scaling, Dynamic Font Sizing
+   ========================================================================== */
+
+:root {
+  --font-ar: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  --font-en: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-family: var(--font-ar);
+  --font-scale: 1;
+
+  /* Light Mode — Crisp Alabaster + Deep Pine Ink + Emerald + Cobalt */
+  --bg-canvas: #F4F6F5;
+  --bg-surface: #FFFFFF;
+  --bg-tinted: #EBF0EC;
+  --bg-elevated: #FFFFFF;
+  --bg-glass: rgba(255, 255, 255, 0.84);
+
+  --text-primary: #0F1F18;
+  --text-secondary: #43544C;
+  --text-muted: #6B7B73;
+  --text-inverse: #FFFFFF;
+
+  --brand-primary: #0E6B4E;
+  --brand-primary-hover: #09523B;
+  --brand-soft: #E0F2EB;
+  --brand-soft-text: #0C543D;
+
+  --accent-amber: #D95D18;
+  --accent-amber-soft: #FEF0E7;
+  --accent-tech: #2563EB;
+  --accent-tech-soft: #EBF2FE;
+
+  --danger: #DC2626;
+  --danger-soft: #FEECEC;
+  --success: #15803D;
+  --success-soft: #E5F6EB;
+
+  --border-subtle: #E1E7E2;
+  --border-strong: #C2CEC5;
+
+  --shadow-xs: 0 1px 2px rgba(15, 31, 24, 0.04);
+  --shadow-sm: 0 4px 14px rgba(15, 31, 24, 0.06);
+  --shadow-md: 0 12px 32px rgba(15, 31, 24, 0.08);
+  --shadow-lg: 0 24px 56px rgba(15, 31, 24, 0.14);
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --container-max: 1360px;
+  --header-height: 74px;
+  --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-base: 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html[dir="ltr"] {
+  --font-family: var(--font-en);
+}
+
+html[data-theme="dark"] {
+  --bg-canvas: #090E0C;
+  --bg-surface: #111916;
+  --bg-tinted: #18231F;
+  --bg-elevated: #1B2823;
+  --bg-glass: rgba(17, 25, 22, 0.86);
+
+  --text-primary: #F1F5F2;
+  --text-secondary: #B2C0B8;
+  --text-muted: #7F9188;
+  --text-inverse: #090E0C;
+
+  --brand-primary: #34B88A;
+  --brand-primary-hover: #47CA9B;
+  --brand-soft: rgba(52, 184, 138, 0.15);
+  --brand-soft-text: #7BE4BE;
+
+  --accent-amber: #F59145;
+  --accent-amber-soft: rgba(245, 145, 69, 0.16);
+  --accent-tech: #60A5FA;
+  --accent-tech-soft: rgba(96, 165, 250, 0.16);
+
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.16);
+  --success: #4ADE80;
+  --success-soft: rgba(74, 222, 128, 0.15);
+
+  --border-subtle: #212F29;
+  --border-strong: #32453D;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.56);
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

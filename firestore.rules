@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedInVerified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isSignedInVerified() && request.auth.token.email == 'm91570001@gmail.com';
+    }
+
+    // Products: Verified signed-in users can read; ONLY m91570001@gmail.com can add/edit/delete
+    match /products/{productId} {
+      allow read: if isSignedInVerified();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Promo Coupons: Verified users can read/validate; ONLY admin manages coupons
+    match /coupons/{couponId} {
+      allow read: if isSignedInVerified();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Users: Each user reads/writes their own profile; admin can read all users & purchase activity
+    match /users/{userId} {
+      allow read: if (request.auth != null && request.auth.uid == userId) || isAdmin();
+      allow create, update: if request.auth != null && request.auth.uid == userId;
+      allow delete: if false;
+    }
+
+    // Orders: Verified users create/read their own orders; admin reads/updates all orders & POS sales
+    match /orders/{orderId} {
+      allow create: if isSignedInVerified() && (request.resource.data.userId == request.auth.uid || isAdmin());
+      allow read: if (isSignedInVerified() && resource.data.userId == request.auth.uid) || isAdmin();
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+  }
+}
